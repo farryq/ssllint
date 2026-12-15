@@ -1,6 +1,6 @@
 {
   "name": "@farryq/ssllint",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Zero-dependency local TLS/SSL & certificate security static auditor — catches rejectUnauthorized: false, Python verify=False, Go InsecureSkipVerify, legacy TLSv1/1.1, weak ciphers, curl -k & committed private keys in CI.",
   "type": "module",
   "license": "MIT",

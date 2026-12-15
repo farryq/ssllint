@@ -118,6 +118,28 @@ export function lintTlsSource(content: string, fileLabel = "client.ts"): Finding
         fix: "Use sslmode=require or sslmode=verify-full for production database connections.",
       });
     }
+
+    if (/\bwget\b[^|\n]*--no-check-certificate\b/.test(raw)) {
+      findings.push({
+        file: fileLabel,
+        line: lineNo,
+        rule: "TLS009-WGET-NO-CHECK-CERT",
+        severity: "high",
+        message: "wget invoked with --no-check-certificate, disabling TLS certificate validation.",
+        fix: "Remove --no-check-certificate and supply --ca-certificate for private CAs.",
+      });
+    }
+
+    if (/\bGIT_SSL_NO_VERIFY\s*=\s*['"]?(?:true|1)['"]?/i.test(raw)) {
+      findings.push({
+        file: fileLabel,
+        line: lineNo,
+        rule: "TLS010-GIT-SSL-NO-VERIFY",
+        severity: "critical",
+        message: "GIT_SSL_NO_VERIFY disables TLS certificate checks for git clone/fetch (supply-chain MITM risk).",
+        fix: "Remove GIT_SSL_NO_VERIFY and configure http.sslCAInfo with your corporate CA bundle.",
+      });
+    }
   });
 
   return findings;
